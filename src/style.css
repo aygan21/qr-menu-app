@@ -1,0 +1,379 @@
+/* Font Ayarları */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;600;700;900&family=Alfa+Slab+One&family=Syncopate:wght@400;700&display=swap');
+
+:root {
+  --main-color: #1a1a1a;
+  --accent-color: #e30a17;
+  --bg-color: #e30a17;
+  --card-bg: #ffffff;
+  --header-font: 'Playfair Display', serif;
+  --slogan-font: 'Playfair Display', serif;
+  --footer-font: 'Syncopate', sans-serif;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* --- MUSTAFA COFFEE ÖZEL KARANLIK TASARIM --- */
+body.mustafa-coffee-mode {
+  background-color: #000000 !important;
+  background-image: radial-gradient(circle at center, #111 0%, #000 100%) !important;
+  overflow: hidden;
+}
+
+body.mustafa-coffee-mode #splash-screen {
+  background-color: #000 !important;
+}
+
+body.mustafa-coffee-mode .top-order-line,
+body.mustafa-coffee-mode #branch-menu-btn,
+body.mustafa-coffee-mode .brand-tag-container,
+body.mustafa-coffee-mode .logo-title-container,
+body.mustafa-coffee-mode .menu-title-text,
+body.mustafa-coffee-mode #cafe-slogan,
+body.mustafa-coffee-mode .filter-container,
+body.mustafa-coffee-mode #menu-container,
+body.mustafa-coffee-mode .menu-footer {
+  display: none !important;
+}
+
+body.mustafa-coffee-mode #app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: 0;
+}
+
+.minimal-wrapper {
+  text-align: center;
+  animation: contentFadeIn 2.5s ease-out forwards;
+  padding: 40px;
+}
+
+.minimal-logo {
+  font-family: 'Syncopate', sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 20px;
+  color: #ffffff;
+  margin: 0;
+  text-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+  animation: logoPulse 3s ease-in-out infinite alternate;
+  text-transform: uppercase;
+}
+
+.minimal-divider {
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffffff, transparent);
+  margin: 35px auto;
+  animation: lineExpand 1.5s 0.8s ease-out forwards;
+}
+
+.minimal-powered {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 12px;
+  color: #ffffff;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeInOpacity 2s 1.8s forwards;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* --- PREMİUM YAN MENÜ BUTONLARI (Mehmet Chef) --- */
+.side-nav-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  padding: 10px 0 !important;
+}
+
+.premium-card {
+  display: flex !important;
+  align-items: center !important;
+  background: #ffffff !important;
+  border: 1px solid #f2f2f2 !important;
+  border-radius: 16px !important;
+  padding: 10px 14px !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02) !important;
+}
+
+.premium-card:hover {
+  transform: translateX(4px) !important;
+  border-color: var(--accent-color) !important;
+}
+
+.nav-icon-box {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-right: 12px !important;
+  flex-shrink: 0 !important;
+}
+
+.instagram-gradient { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888) !important; }
+.phone-green { background: #25d366 !important; }
+
+.emoji-icon {
+  font-size: 1.1rem !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-text-group { display: flex !important; flex-direction: column !important; text-align: left !important; }
+.nav-text { color: #1a1a1a !important; font-weight: 800 !important; font-size: 0.85rem !important; line-height: 1.2 !important; }
+.nav-subtext { color: #888 !important; font-size: 0.65rem !important; margin: 1px 0 0 0 !important; font-weight: 500 !important; }
+.arrow-right { margin-left: auto !important; color: #eee !important; font-weight: bold !important; font-size: 0.8rem !important; }
+
+/* --- MEHMET CHEF ANA YAPI --- */
+#app { width: 100%; max-width: 850px; padding: 20px; position: relative; }
+
+#splash-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: var(--bg-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.splash-content { text-align: center; animation: splashFadeIn 1s ease-out; }
+.splash-logo { width: 120px; height: 120px; border-radius: 50%; border: 4px solid #ffffff; box-shadow: 0 10px 30px rgba(0,0,0,0.3); margin-bottom: 20px; object-fit: cover; }
+.splash-welcome { color: #ffffff; font-family: var(--header-font); font-size: 2rem; margin: 10px 0; letter-spacing: 2px; text-transform: uppercase; }
+.splash-brand { color: rgba(255, 255, 255, 0.8); font-size: 0.9rem; letter-spacing: 3px; font-weight: 600; }
+.splash-loader { width: 30px; height: 30px; border: 3px solid rgba(255, 255, 255, 0.2); border-top: 3px solid #ffffff; border-radius: 50%; margin: 20px auto; animation: splashSpin 0.8s linear infinite; }
+.splash-hidden { transform: translateY(-100%) !important; }
+
+#branch-menu-btn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  z-index: 1000;
+  cursor: pointer;
+  background: #ffffff;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+#branch-menu-btn span { display: block; width: 24px; height: 2.5px; background-color: var(--accent-color); border-radius: 4px; }
+
+#branch-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); display: none; z-index: 2000; backdrop-filter: blur(8px); }
+.branch-modal { background: #fdfdfd; width: 80%; max-width: 320px; height: 100vh; position: fixed; left: 0; top: 0; display: flex; flex-direction: column; box-shadow: 10px 0 30px rgba(0, 0, 0, 0.3); animation: sidebarIn 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); }
+
+.branch-header { background: var(--accent-color); padding: 25px 20px; display: flex; justify-content: space-between; align-items: center; color: white; cursor: pointer; }
+.branch-header h2 { margin: 0; font-family: var(--header-font); font-size: 1.4rem; letter-spacing: 4px; font-weight: 900; text-transform: uppercase; }
+
+.close-sidebar-btn {
+  width: 38px;
+  height: 38px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+}
+
+.close-sidebar-btn:hover { background: #ffffff; transform: rotate(90deg); }
+.close-icon-wrapper { position: relative; width: 18px; height: 18px; }
+.close-icon-wrapper span { position: absolute; top: 50%; left: 50%; width: 100%; height: 2px; background-color: #ffffff; border-radius: 4px; transition: background-color 0.3s ease; }
+.close-icon-wrapper span:first-child { transform: translate(-50%, -50%) rotate(45deg); }
+.close-icon-wrapper span:last-child { transform: translate(-50%, -50%) rotate(-45deg); }
+
+.side-menu-content { padding: 10px 20px; overflow-y: auto; flex-grow: 1; }
+.menu-section { margin-bottom: 12px; } 
+
+.section-title { color: #1a1a1a; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 800; border-bottom: 2px solid var(--accent-color); padding-bottom: 5px; margin-bottom: 10px; display: inline-block; }
+.info-card { background: #ffffff; border-radius: 15px; padding: 12px; border: 1px solid #eee; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+.info-item { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #f5f5f5; }
+.info-item:last-child { border-bottom: none; }
+.info-icon { font-size: 1.2rem; }
+.info-item strong { display: block; color: #1a1a1a; font-size: 0.85rem; }
+.info-item p { margin: 0; color: #666; font-size: 0.7rem; }
+
+.mini-branch-item { padding: 12px; background: #ffffff; border-radius: 12px; border: 1px solid #eee; border-left: 5px solid var(--accent-color); box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 8px; }
+.mini-branch-item strong { font-size: 0.85rem; color: #1a1a1a; display: block; font-weight: 800; text-transform: uppercase; }
+.mini-branch-item p { margin: 0; font-size: 0.7rem; color: #666; }
+
+.menu-footer {
+  width: 100%;
+  padding: 50px 0;
+  text-align: center;
+  font-family: var(--footer-font);
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.7) !important;
+  background: transparent;
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 999;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  clear: both;
+  margin-top: 30px;
+}
+.menu-footer::before, .menu-footer::after { content: ""; width: 35px; height: 1px; background: rgba(255, 255, 255, 0.3); }
+
+.top-order-line { position: absolute; top: 15px; right: 20px; font-size: 0.7rem; font-weight: 700; color: #ffffff; background: rgba(0, 0, 0, 0.6); padding: 6px 14px; border-radius: 50px; backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.2); z-index: 100; }
+.top-order-line a { text-decoration: none; color: #ffffff; }
+
+.header { text-align: center; margin-bottom: 25px; padding-top: 75px; }
+
+.brand-tag-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+  perspective: 1000px;
+}
+
+/* --- ANIMASYONLU BRAND TAG --- */
+.brand-tag {
+  background: linear-gradient(45deg, #ff0000, #e30a17, #8b0000, #ff0000);
+  background-size: 300% 300%;
+  color: white;
+  padding: 6px 18px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  box-shadow: 0 4px 15px rgba(227, 10, 23, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: inline-block;
+  font-family: 'Syncopate', sans-serif;
+  animation: gradientMove 4s ease infinite, floatTag 3s ease-in-out infinite;
+}
+
+.logo-title-container { display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 5px; }
+.cafe-logo { width: 85px; height: 85px; object-fit: cover; border-radius: 50%; border: 4px solid #ffffff; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+.header h1 { color: #ffffff; text-transform: uppercase; font-family: 'Poppins', sans-serif; font-size: 1.6rem; font-weight: 900; letter-spacing: 1.5px; margin: 0; line-height: 1.1; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); }
+.menu-title-text { font-family: var(--header-font); color: #ffffff; font-size: 1.3rem; font-weight: 900; text-transform: uppercase; letter-spacing: 6px; margin: -10px 0 15px 0; }
+
+/* --- ANIMASYONLU CAFE SLOGAN --- */
+#cafe-slogan { 
+  color: #ffffff; 
+  font-family: var(--slogan-font); 
+  font-weight: 700; 
+  font-size: 1.1rem; 
+  text-transform: uppercase; 
+  letter-spacing: 5px; 
+  margin: 15px auto; 
+  display: inline-block; 
+  padding: 10px 35px; 
+  border: 1px solid rgba(255, 255, 255, 0.5); 
+  position: relative; 
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.3); 
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.6); 
+  animation: glowPulse 2s infinite alternate; 
+}
+
+.filter-container { display: flex; justify-content: space-between; gap: 4px; margin: 0 auto 30px auto; padding: 4px; background: rgba(0, 0, 0, 0.15); border-radius: 14px; max-width: 100%; backdrop-filter: blur(10px); }
+.filter-btn { flex: 1; background-color: transparent !important; color: #ffffff !important; padding: 12px 2px; border-radius: 11px; cursor: pointer; font-weight: 800; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.3s ease; border: none !important; white-space: nowrap; display: flex; align-items: center; justify-content: center; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
+.filter-btn.active { background-color: #ffffff !important; color: var(--accent-color) !important; font-weight: 900; text-shadow: none; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); }
+
+#menu-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.menu-card {
+  background-color: var(--card-bg) !important;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: none;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+}
+
+.menu-card:hover { transform: translateY(-8px); }
+
+.card-image { width: 100%; height: 220px; position: relative; overflow: hidden; background: #f8f8f8; }
+.card-image img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform 0.4s ease; }
+
+.out-of-stock-badge {
+  position: absolute;
+  top: 15px;
+  right: -45px;
+  background: var(--main-color);
+  color: #ffffff;
+  padding: 5px 0;
+  width: 150px;
+  text-align: center;
+  font-size: 0.55rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  transform: rotate(45deg);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  z-index: 10;
+}
+
+.card-content { padding: 15px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; background: #ffffff; }
+.item-name { margin: 0; font-size: 1.2rem; font-weight: 900; color: #1a1a1a !important; }
+.item-description { font-size: 0.75rem; color: #444444 !important; margin: 4px 0 8px 0; font-weight: 500; line-height: 1.4; }
+.price { font-size: 1.4rem; font-weight: 900; color: #ffffff !important; background: var(--accent-color); padding: 6px 14px; border-radius: 10px; align-self: flex-end; white-space: nowrap; }
+
+/* --- TÜM ANİMASYON KEYFRAMES --- */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes floatTag {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-5px) rotate(1deg); }
+}
+@keyframes glowPulse {
+  from { box-shadow: 0 0 10px rgba(255, 255, 255, 0.2); transform: scale(1); }
+  to { box-shadow: 0 0 20px rgba(255, 255, 255, 0.5); transform: scale(1.02); }
+}
+@keyframes contentFadeIn { from { opacity: 0; transform: translateY(20px); filter: blur(10px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+@keyframes logoPulse { from { text-shadow: 0 0 10px rgba(255,255,255,0.2); transform: scale(0.98); opacity: 0.8; } to { text-shadow: 0 0 40px rgba(255,255,255,0.8); transform: scale(1.02); opacity: 1; } }
+@keyframes lineExpand { to { width: 100%; max-width: 400px; } }
+@keyframes fadeInOpacity { to { opacity: 1; } }
+@keyframes splashSpin { to { transform: rotate(360deg); } }
+@keyframes splashFadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes sidebarIn { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+
+/* MOBİL AYARLAR */
+@media (max-width: 650px) {
+  .header { padding-top: 85px; }
+  #menu-container { grid-template-columns: 1fr; gap: 15px; }
+  .card-image { height: 200px; }
+  .brand-tag { font-size: 0.65rem; padding: 4px 14px; }
+  .menu-footer { font-size: 0.55rem; padding: 30px 0 70px 0; gap: 8px; }
+  .menu-footer::before, .menu-footer::after { width: 20px; }
+}

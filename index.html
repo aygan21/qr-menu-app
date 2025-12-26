@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hoş Geldiniz | Mehmet Chef</title>
+    <link rel="stylesheet" href="/src/style.css">
+  </head>
+  <body>
+    <div id="splash-screen">
+      <div class="splash-content">
+        <img src="/mchefred.png" class="splash-logo" alt="Mehmet Chef Logo">
+        <div class="splash-loader"></div>
+        <h2 class="splash-welcome">Hoş Geldiniz</h2>
+        <p class="splash-brand">KAHVALTICI MEHMET CHEF</p>
+      </div>
+    </div>
+
+    <div id="app">
+      <div class="top-order-line">
+        <span>Sipariş Hattı: </span>
+        <a href="tel:05010653197">0501 065 31 97</a>
+      </div>
+
+      <div id="branch-menu-btn" onclick="toggleBranches()" title="Menü">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div id="branch-overlay" onclick="toggleBranches()">
+        <div class="branch-modal" onclick="event.stopPropagation()">
+          
+          <div class="branch-header" onclick="toggleBranches()">
+            <h2>MENÜ</h2>
+            <div class="close-sidebar-btn">
+              <div class="close-icon-wrapper">
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="side-menu-content">
+            <div class="menu-section">
+              <h3 class="section-title">Hizmet Bilgileri</h3>
+              <div class="info-card">
+                <div class="info-item">
+                  <span class="info-icon">🛵</span>
+                  <div>
+                    <strong>Paket Servis</strong>
+                    <p>Hızlı ve Sıcak Teslimat</p>
+                  </div>
+                </div>
+                <div class="info-item">
+                  <span class="info-icon">🕒</span>
+                  <div>
+                    <strong>Çalışma Saatleri</strong>
+                    <p>08:00 - 05:00</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-section">
+              <h3 class="section-title">Şubelerimiz</h3>
+              <div class="branch-list-sidebar">
+                <div class="mini-branch-item">
+                  <strong>İskenderun KYK</strong>
+                  <p>Karaağaç Konarlı Mah. 738. Sk</p>
+                </div>
+                <div class="mini-branch-item">
+                  <strong>Başakşehir</strong>
+                  <p>Muhsin Yazıcıoğlu Cad.</p>
+                </div>
+                <div class="mini-branch-item">
+                  <strong>Serinyol</strong>
+                  <p>Zülüfühan Mah. Yeni 12. Sk</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-section">
+              <h3 class="section-title">Bize Ulaşın</h3>
+              <div class="side-nav-list">
+                <a href="https://www.instagram.com/kahvalticimehmetchef" target="_blank" class="premium-card">
+                  <div class="nav-icon-box instagram-gradient">
+                    <span class="emoji-icon">📸</span>
+                  </div>
+                  <div class="nav-text-group">
+                    <span class="nav-text">Instagram</span>
+                    <p class="nav-subtext">@kahvalticimehmetchef</p>
+                  </div>
+                  <span class="arrow-right">→</span>
+                </a>
+
+                <a href="tel:05010653197" class="premium-card">
+                  <div class="nav-icon-box phone-green">
+                    <span class="emoji-icon pulse-icon">📞</span>
+                  </div>
+                  <div class="nav-text-group">
+                    <span class="nav-text">İletişim</span>
+                    <p class="nav-subtext">0501 065 31 97</p>
+                  </div>
+                  <span class="arrow-right">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-footer">
+            Powered by AYG YAZILIM
+          </div>
+        </div>
+      </div>
+
+      <header class="header">
+        <div class="brand-tag-container">
+          <span class="brand-tag">#SandviçKrallığı</span>
+        </div>
+
+        <div class="logo-title-container">
+          <img src="/mchefred.png" class="cafe-logo" alt="Mehmet Chef Logo">
+          <h1 id="cafe-name">Yükleniyor...</h1>
+          <img src="/mchefred.png" class="cafe-logo" alt="Mehmet Chef Logo">
+        </div>
+        <p class="menu-title-text">MENÜ</p>
+        <p id="cafe-slogan">Ekmek Arası Serpme Kahvaltıcı</p>
+      </header>
+
+      <nav class="filter-container">
+        <button class="filter-btn active" data-category="Yemekler">🍔 Yemekler</button>
+        <button class="filter-btn" data-category="İçecekler">🥤 İçecekler</button>
+        <button class="filter-btn" data-category="Ekmek Çeşitleri">🥖 Ekmekler</button>
+      </nav>
+
+      <main id="menu-container">
+        <div class="loading">Menü lezzetleri yükleniyor... 👨‍🍳</div>
+      </main>
+
+      <footer class="menu-footer">
+        Powered by AYG YAZILIM
+      </footer>
+    </div>
+    
+    <script type="module" src="/src/main.js"></script>
+
+    <script>
+      // Splash Screen Yönetimi
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          const splash = document.getElementById('splash-screen');
+          if (splash) {
+            splash.classList.add('splash-hidden');
+            setTimeout(() => {
+              splash.style.display = 'none';
+            }, 800);
+          }
+        }, 2200); 
+      });
+
+      // Sidebar Kontrolü (main.js ile uyumlu)
+      window.toggleBranches = function() {
+        const overlay = document.getElementById('branch-overlay');
+        if (!overlay) return;
+        const isVisible = (overlay.style.display === 'flex');
+        overlay.style.display = isVisible ? 'none' : 'flex';
+        document.body.style.overflow = isVisible ? 'auto' : 'hidden';
+      };
+    </script>
+  </body>
+</html>
